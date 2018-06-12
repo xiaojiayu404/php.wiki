@@ -72,10 +72,12 @@ Route::any('/hello',function(){
     return "Hello Laravel!";
 });
 ```
-> 2.1 路由参数使用
+> 2.1 必选参数
 
 必选参数
 ```php
+注意:外闭包函数中的参数与路由参数一一对应
+
 Route::get('/hello/{name}/by/{user}',function($name,$user){
     return "Hello {$name} by {$user}!";
 });
@@ -84,3 +86,30 @@ Route::get('/hello/{name}/by/{user}',function($name,$user){
 ```php
 Hello Laravel by Laravel!
 ```
+> 2.2 可选参数
+
+有时候我们并不总是想要输入对应参数，也就是说，我们期望参数是可有可无的，可以设置参数默认值
+```php
+Route::get('/hello/{name?}',function($name="Laravel"){
+    return "Hello {$name}!";
+});
+```
+> 2.3正则约束
+
+有时候我们希望对路由有更加灵活的条件约束，可以通过正则表达式来实现
+```
+Route::get('/hello/{name?}',function($name="Laravel"){
+    return "Hello {$name}!";
+})->where('name','[A-Za-z]+');
+```
+该条件约束意味着$name参数只能包含大小写字母，如果包含数字或中文就会抛出NotFoundHttpException异常
+如果我们想要在全局范围内对参数进行条件约束，可以在RouteServiceProvider的boot方法中做如下定义
+```php
+public function boot(Router $router)
+{
+    $router->pattern('name','[A-Za-z]+');
+    parent::boot($router);
+}
+```
+服务提供者的boot方法在所有服务提供者的register方法执行完毕后开始执行，也就是说，我们可以在boot方法对任意
+服务容器中的对象进行依赖注入。
