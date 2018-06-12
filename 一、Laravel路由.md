@@ -1,4 +1,9 @@
 ## Laravel路由
+> 查看当前所有路由
+```php
+laravel]$ php artisan route:list
+```
+
 > 1.1 默认示例
 
 Laravel中所有路由定义在/app/Http/routes.php文件中，该文件默认定义了应用的首页路由：
