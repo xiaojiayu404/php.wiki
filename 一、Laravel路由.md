@@ -42,11 +42,25 @@ Route::post('/hello',function(){
     return "Laravel POST!";
 });
 
-首先我们定义一个/testPost页面用于提交POST请求表单，在http://laravel.inner.com/testPost页面点击“Test”按钮，
-页面跳转到http://laravel.inner.com/hello
+首先我们定义一个/testPost页面用于提交POST请求表单，在http://laravel.inner.com/testPost页面点击
+“Test”按钮，页面跳转到http://laravel.inner.com/hello
 ```
 laravel框架中只要是涉及到post传值都需要传 _token ,这是框架中为了防止crsf攻击所做的安全措施
-> 1.4 其它便捷路由定义<br>使用Route门面上的match方法匹配多种请求方式
+但是有个问题，如果我写api，采用post方式，怎么办呢？际上很简单,官方提供了接口可以用来设置
+```php
+laravel的csrf防范是通过app/http/Middleware目录下的中间件VerifyCsrfToken.php来生效的，如下所示在官方
+的代码有个属性$except，可以专门用来设置哪些路由不用做csrf验证
+
+vim app/Http/Middleware/VerifyCsrfToken.php
+###/hello接口不使用crsf检验
+protected $except = [
+            '/hello',
+    ];
+
+```
+> 1.4 其它便捷路由定义
+
+使用Route门面上的match方法匹配多种请求方式
 ```php
 Route::match(['get','post'],'/hello',function(){
    return "Hello Laravel!";
