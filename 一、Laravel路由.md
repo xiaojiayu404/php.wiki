@@ -7,8 +7,8 @@ Route::get('/', function () {
     return view('welcome');
 });
 ```
-这段代码的意思是：当访问应用首页http://laravel.inner.com的时候，返回/resources/views/welcome.blade.php视图中的内容并渲染到浏览
-器页面中
+这段代码的意思是：当访问应用首页http://laravel.inner.com的时候，返回/resources/views/welcome.blade.php
+视图中的内容并渲染到浏览器页面中
 > 1.2 GET请求路由定义
 ```php
 自定义一个/hello请求
@@ -48,8 +48,8 @@ Route::post('/hello',function(){
 laravel框架中只要是涉及到post传值都需要传 _token ,这是框架中为了防止crsf攻击所做的安全措施
 但是有个问题，如果我写api，采用post方式，怎么办呢？际上很简单,官方提供了接口可以用来设置
 ```php
-laravel的csrf防范是通过app/http/Middleware目录下的中间件VerifyCsrfToken.php来生效的，如下所示在官方
-的代码有个属性$except，可以专门用来设置哪些路由不用做csrf验证
+laravel的csrf防范是通过app/http/Middleware目录下的中间件VerifyCsrfToken.php来生效的，如下所示
+在官方的代码有个属性$except，可以专门用来设置哪些路由不用做csrf验证
 
 vim app/Http/Middleware/VerifyCsrfToken.php
 ###/hello接口不使用crsf检验
@@ -71,4 +71,16 @@ Route::match(['get','post'],'/hello',function(){
 Route::any('/hello',function(){
     return "Hello Laravel!";
 });
+```
+> 2.1 路由参数使用
+
+必选参数
+```php
+Route::get('/hello/{name}/by/{user}',function($name,$user){
+    return "Hello {$name} by {$user}!";
+});
+```
+这样在浏览器中访问http://laravel.inner.com/hello/Laravel/by/Laravel则会输出：
+```php
+Hello Laravel by Laravel!
 ```
