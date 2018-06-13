@@ -1,0 +1,64 @@
+## Laravel中间件
+
+> 中间件作用
+```php
+中间件提供一个方便的机制来过滤进入应用程序的HTTP请求.也可以被用来执行各式各样的任务
+所有的中间件都位于 app/Http/Middleware 目录内
+```
+
+> 建立中间件
+要建立一个新的中间件，可以使用 ```php artisan make:middleware``` 这个 Artisan 命令：
+自定义中间件类只需要定义一个handle方法即可，然后我们将主要业务逻辑定义在该方法中
+```php
+php artisan make:middleware TestMiddleware //生成一个名为TestMiddleware.php的中间件文件
+```
+
+> Before/After 中间件
+
+如果我们想在请求处理前执行业务逻辑(常用)，则在$next闭包执行前执行业务逻辑操作：
+```php
+<?php
+
+namespace App\Http\Middleware;
+
+use Closure;
+
+class BeforeMiddleware
+{
+    public function handle($request, Closure $next)
+    {
+        // 执行业务逻辑操作
+
+        return $next($request);
+    }
+}
+```
+
+如果想要在请求处理后执行中间件业务逻辑，则在$next闭包执行后执行操作：
+```php
+<?php
+
+namespace App\Http\Middleware;
+
+use Closure;
+
+class AfterMiddleware
+{
+    public function handle($request, Closure $next)
+    {
+        $response = $next($request);
+
+        // 执行动作
+
+        return $response;
+    }
+}
+```
+
+```php
+
+```
+
+```php
+
+```
