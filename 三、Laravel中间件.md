@@ -58,13 +58,25 @@ class AfterMiddleware
 
 建立中间件后，需要在app/Http/Kernal.php中注册，这里就涉及到该中间件的作用范围
 
-* 全局中间件
+* 全局中间件(感觉用得不多)
 
 若希望中间件被所有的HTTP请求给执行，只要将中间件的类加入到app/Http/Kernel.php的$middleware 属性清单列表中
 ```php
-
+protected $middleware = [
+        \Illuminate\Foundation\Http\Middleware\CheckForMaintenanceMode::class,
+        'test' => \App\Http\Middleware\TestMiddleware::class,  //注册全局中间件 对所有http请求生效
+    ];
 ```
 
+* 局部中间件
+
+给指定路由执行的中间件,新增TestMiddleware到Kernel的$routeMiddleware属性：
 ```php
+protected $routeMiddleware = [
+    'auth' => \App\Http\Middleware\Authenticate::class,
+    'auth.basic' => \Illuminate\Auth\Middleware\AuthenticateWithBasicAuth::class,
+    'guest' => \App\Http\Middleware\RedirectIfAuthenticated::class,
+    'test' => \App\Http\Middleware\TestMiddleware::class,  //注册局部中间件 对应用该中间件的路由生效
+];
 
 ```
