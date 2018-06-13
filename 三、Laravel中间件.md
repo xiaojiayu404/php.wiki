@@ -98,3 +98,6 @@ Route::get('/age/refuse',['as'=>'refuse',function(){
     return "未成年人禁止入内！";
 }]);
 ```
+
+在浏览器访问http://laravel.inner.com/write/laravelacademy?age=15时就会跳
+转到http://laravel.inner.com/age/refuse
