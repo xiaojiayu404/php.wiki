@@ -76,7 +76,7 @@ protected $routeMiddleware = [
     'auth' => \App\Http\Middleware\Authenticate::class,
     'auth.basic' => \Illuminate\Auth\Middleware\AuthenticateWithBasicAuth::class,
     'guest' => \App\Http\Middleware\RedirectIfAuthenticated::class,
-    'test' => \App\Http\Middleware\TestMiddleware::class,  //注册局部中间件 对应用该中间件的路由生效
+    'test' => \App\Http\Middleware\TestMiddleware::class,  //局部中间件,对应用该中间件的路由生效
 ];
 
 ```
