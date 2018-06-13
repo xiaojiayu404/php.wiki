@@ -80,3 +80,21 @@ protected $routeMiddleware = [
 ];
 
 ```
+
+* 定义路由
+
+在routes.php中定义路由如下： 
+```php
+Route::group(['middleware'=>'test'],function(){
+    Route::get('/write/laravelacademy',function(){
+        //使用Test中间件
+    });
+    Route::get('/update/laravelacademy',function(){
+       //使用Test中间件
+    });
+});
+
+Route::get('/age/refuse',['as'=>'refuse',function(){
+    return "未成年人禁止入内！";
+}]);
+```
