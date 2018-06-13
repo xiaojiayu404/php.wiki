@@ -54,7 +54,13 @@ class AfterMiddleware
     }
 }
 ```
+> 注册中间件
 
+建立中间件后，需要在app/Http/Kernal.php中注册，这里就涉及到该中间件的作用范围
+
+* 全局中间件
+
+若希望中间件被所有的HTTP请求给执行，只要将中间件的类加入到app/Http/Kernel.php的$middleware 属性清单列表中
 ```php
 
 ```
