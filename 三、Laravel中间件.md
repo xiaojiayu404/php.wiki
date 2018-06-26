@@ -27,8 +27,10 @@ class BeforeMiddleware
 {
     public function handle($request, Closure $next)
     {
-        // 执行业务逻辑操作
-
+        // 执行业务逻辑操作 
+         if($request->input('age')<18){
+           return redirect()->route('refuse');
+          }
         return $next($request);
     }
 }
